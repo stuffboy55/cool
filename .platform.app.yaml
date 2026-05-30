@@ -1,0 +1,18 @@
+name: 'v2ray-xhttp'
+type: 'nodejs:20'
+
+hooks:
+    build: |
+        npm install
+    deploy: |
+        node server.js
+
+web:
+    commands:
+        start: 'node server.js'
+    locations:
+        '/':
+            allow: true
+            passthru: true
+
+disk: 1024
