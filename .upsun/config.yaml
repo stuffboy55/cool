@@ -13,7 +13,6 @@ applications:
                 '/':
                     allow: true
                     passthru: true
-        disk: 1024
 
 routes:
     "https://{default}/":
