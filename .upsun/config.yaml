@@ -1,0 +1,24 @@
+applications:
+    v2ray-xhttp:
+        type: 'nodejs:20'
+        hooks:
+            build: |
+                npm install
+            deploy: |
+                node server.js
+        web:
+            commands:
+                start: 'node server.js'
+            locations:
+                '/':
+                    allow: true
+                    passthru: true
+        disk: 1024
+
+routes:
+    "https://{default}/":
+        type: upstream
+        upstream: "v2ray-xhttp:http"
+    "http://{default}/":
+        type: redirect
+        to: "https://{default}/"
